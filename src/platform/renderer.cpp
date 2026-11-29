@@ -72,6 +72,11 @@
 #define MAX_TEXTURE_SIZE 2048
 #endif
 
+// Drivers may report 65536: width * height then overflows the 32-bit atlas bmp_size.
+#ifndef MAX_TEXTURE_SIZE
+#define MAX_TEXTURE_SIZE 8192
+#endif
+
 int IMG_InitPNG();
 SDL_Surface *IMG_LoadPNG_RW(SDL_RWops *src);
 int IMG_SavePNG(SDL_Surface *surface, const char *file);
